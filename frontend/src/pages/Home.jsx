@@ -7,7 +7,7 @@ import Marquee from "../components/Marquee";
 import TradeMap from "../components/TradeMap";
 import ValuesSection from "../components/ValuesSection";
 import ContactForm from "../components/ContactForm";
-import { company, contact, services, industries, whyUs, sustainability, journey } from "../lib/content";
+import { company, contact, services, industries, whyUs, sustainability, journey, about } from "../lib/content";
 
 export default function Home() {
   const heroRef = useRef(null);
@@ -60,7 +60,7 @@ export default function Home() {
       </section>
 
       {/* ================= MARQUEE ================= */}
-      <div className="bg-ink1 border-y border-white/15 py-8 text-mist">
+      <div className="bg-ink1 border-y border-navy/15 py-8 text-mist">
         <Marquee items={["FREIGHT FORWARDING", "CUSTOMS CLEARANCE", "AGRO-COMMODITIES", "CONSULTANCY", "MULTIMODAL TRANSPORT"]} />
       </div>
 
@@ -117,7 +117,7 @@ export default function Home() {
       </section>
 
       {/* ================= CORE SERVICES (02) ================= */}
-      <section id="services" className="relative bg-ink2 py-24 md:py-32 border-y border-white/15">
+      <section id="services" className="relative bg-ink2 py-24 md:py-32 border-y border-navy/15">
         <div className="mx-auto max-w-[1400px] px-5 md:px-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <div>
@@ -133,7 +133,7 @@ export default function Home() {
                 <Link
                   to={`/services/${s.slug}`}
                   data-testid={`service-card-${s.slug}`}
-                  className="group grid md:grid-cols-12 gap-6 items-center rounded-2xl border border-white/15 overflow-hidden hover:border-white/15 transition-colors bg-ink1"
+                  className="group grid md:grid-cols-12 gap-6 items-center rounded-2xl border border-navy/15 overflow-hidden hover:border-navy/15 transition-colors bg-ink1"
                 >
                   <div className="md:col-span-4 relative h-56 md:h-64 overflow-hidden">
                     <img src={s.image} alt={s.title} className="w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-700" />
@@ -148,7 +148,7 @@ export default function Home() {
                     <p className="text-fog mt-3 max-w-xl leading-relaxed">{s.summary}</p>
                   </div>
                   <div className="md:col-span-1 pb-6 md:pb-0 px-6 md:px-0 flex md:justify-center">
-                    <span className="w-12 h-12 rounded-full border border-white/15 flex items-center justify-center text-mist group-hover:bg-navy group-hover:text-white transition-colors">
+                    <span className="w-12 h-12 rounded-full border border-navy/15 flex items-center justify-center text-mist group-hover:bg-navy group-hover:text-white transition-colors">
                       <ArrowRight size={18} className="group-hover:translate-x-0.5 transition-transform" />
                     </span>
                   </div>
@@ -164,13 +164,13 @@ export default function Home() {
         <div className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 w-[70%] h-[70%] rounded-full opacity-60" style={{ background: "radial-gradient(circle, rgba(141,181,229,0.10) 0%, rgba(11,27,61,0) 70%)" }} />
         <div className="relative z-[2] mx-auto max-w-[1400px] px-5 md:px-10 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-4">
-            <Overline className="text-sky">Global trade</Overline>
+            <Overline className="text-sky">Global trade · Export &amp; Import</Overline>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight mt-4 leading-[1.02]">
               <MaskedHeading lines={["MOVING", "BUSINESS", "ACROSS", "BORDERS."]} />
             </h2>
             <p className="text-white/70 mt-6 max-w-sm leading-relaxed">
-              From a single point in India, we coordinate movement outward — a visual representation of trade
-              in motion, not a claim of markets served.
+              From India, we coordinate both export and import movement outward and inward — a visual representation
+              of trade in motion.
             </p>
             <div className="mt-8 flex flex-wrap gap-5 text-xs text-white/60">
               <span className="inline-flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-full bg-white" /> India origin</span>
@@ -201,34 +201,29 @@ export default function Home() {
                   <div className="font-display text-7xl font-extrabold text-sky/30">SR</div>
                   <h3 className="font-display text-2xl font-medium mt-6">{company.founder}</h3>
                   <p className="text-sky text-sm tracking-wide">{company.founderRole}</p>
-                  <p className="text-white/60 mt-5 leading-relaxed text-sm">
-                    Rudra Globe was founded by {company.founder} with a focused exporter–importer network, growing
-                    into a broader trade and logistics partner working across industrial and agriculture-related
-                    products.
+                  <p className="text-white/70 mt-5 leading-relaxed text-sm">
+                    {about.founderStory}
                   </p>
                 </div>
               </div>
             </Reveal>
             <div className="lg:col-span-7 grid sm:grid-cols-2 gap-5">
-              <Reveal delay={0.1} className="rounded-2xl border border-white/15 bg-ink2 p-8">
+              <Reveal delay={0.1} className="rounded-2xl border border-navy/15 bg-ink2 p-8">
                 <div className="text-xs tracking-[0.2em] uppercase text-sky mb-3">Mission</div>
                 <p className="text-fog leading-relaxed">
-                  To make international trade simpler and more reliable for every business we serve — with accurate
-                  documentation, dependable coordination and honest guidance.
+                  {about.mission}
                 </p>
               </Reveal>
-              <Reveal delay={0.18} className="rounded-2xl border border-white/15 bg-ink2 p-8">
+              <Reveal delay={0.18} className="rounded-2xl border border-navy/15 bg-ink2 p-8">
                 <div className="text-xs tracking-[0.2em] uppercase text-sky mb-3">Vision</div>
                 <p className="text-fog leading-relaxed">
-                  To be a trusted universal trade partner, moving business across borders with clarity, integrity
-                  and care at every step.
+                  {about.vision}
                 </p>
               </Reveal>
-              <Reveal delay={0.24} className="sm:col-span-2 rounded-2xl border border-white/15 bg-ink2 p-8">
-                <div className="text-xs tracking-[0.2em] uppercase text-sky mb-3">The Journey</div>
+              <Reveal delay={0.24} className="sm:col-span-2 rounded-2xl border border-navy/15 bg-ink2 p-8">
+                <div className="text-xs tracking-[0.2em] uppercase text-sky mb-3">Overview</div>
                 <p className="text-fog leading-relaxed">
-                  Founded on a focused exporter/importer network, Rudra Globe developed into a broader trade and
-                  logistics partner — today working across agriculture, industrial goods, food and consumer sectors.
+                  {about.overview}
                 </p>
               </Reveal>
             </div>
@@ -237,7 +232,7 @@ export default function Home() {
       </section>
 
       {/* ================= INDUSTRIES ================= */}
-      <section id="industries" className="relative bg-ink2 py-24 md:py-32 border-y border-white/15">
+      <section id="industries" className="relative bg-ink2 py-24 md:py-32 border-y border-navy/15">
         <div className="mx-auto max-w-[1400px] px-5 md:px-10">
           <Overline className="text-sky">04 — Industries</Overline>
           <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight mt-4 mb-14">Sectors we serve.</h2>
@@ -277,7 +272,7 @@ export default function Home() {
             <div className="lg:col-span-8">
               {whyUs.map((w, i) => (
                 <Reveal key={w} delay={i * 0.05}>
-                  <div className="flex items-center gap-6 py-6 border-b border-white/15 group">
+                  <div className="flex items-center gap-6 py-6 border-b border-navy/15 group">
                     <span className="font-mono-x text-sm text-sky">0{i + 1}</span>
                     <span className="font-display text-2xl md:text-3xl font-medium tracking-tight text-mist group-hover:translate-x-1 transition-transform">{w}</span>
                   </div>
@@ -301,7 +296,7 @@ export default function Home() {
           <div className="mt-14 grid md:grid-cols-3 gap-5">
             {sustainability.map((s, i) => (
               <Reveal key={s.title} delay={i * 0.08}>
-                <div className="rounded-2xl border border-white/15 bg-ink2 p-8 h-full hover:-translate-y-1 transition-transform">
+                <div className="rounded-2xl border border-navy/15 bg-ink2 p-8 h-full hover:-translate-y-1 transition-transform">
                   <div className="font-mono-x text-sky text-sm">0{i + 1}</div>
                   <h3 className="font-display text-2xl font-medium mt-4">{s.title}</h3>
                   <p className="text-fog mt-3 leading-relaxed">{s.desc}</p>
@@ -332,7 +327,7 @@ export default function Home() {
       </section>
 
       {/* ================= CONTACT ================= */}
-      <section id="contact" className="relative bg-ink2 py-24 md:py-32 border-t border-white/15">
+      <section id="contact" className="relative bg-ink2 py-24 md:py-32 border-t border-navy/15">
         <div className="mx-auto max-w-[1400px] px-5 md:px-10 grid lg:grid-cols-12 gap-14">
           <div className="lg:col-span-5">
             <Overline className="text-sky">07 — Contact</Overline>

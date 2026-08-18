@@ -32,7 +32,7 @@ export default function ServiceDetail() {
             <div className="mt-6 grid sm:grid-cols-2 gap-x-8 gap-y-1">
               {s.capabilities.map((c, i) => (
                 <Reveal key={c} delay={i * 0.03}>
-                  <div className="flex items-center gap-3 py-3 border-b border-white/15">
+                  <div className="flex items-center gap-3 py-3 border-b border-navy/15">
                     <Check size={16} className="text-sky shrink-0" />
                     <span className="text-fog">{c}</span>
                   </div>
@@ -51,14 +51,14 @@ export default function ServiceDetail() {
         </div>
       </section>
 
-      <section className="bg-ink2 border-y border-white/15 py-20 md:py-28">
+      <section className="bg-ink2 border-y border-navy/15 py-20 md:py-28">
         <div className="mx-auto max-w-[1100px] px-5 md:px-10">
           <Overline className="text-sky">A typical trade journey</Overline>
           <h2 className="font-display text-3xl md:text-5xl font-medium tracking-tight mt-4 mb-12">How this service works.</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {journey.map((step, i) => (
               <Reveal key={step} delay={i * 0.06}>
-                <div className="rounded-xl border border-white/15 bg-ink1 p-6 h-full">
+                <div className="rounded-xl border border-navy/15 bg-ink1 p-6 h-full">
                   <div className="font-mono-x text-sky text-sm">0{i + 1}</div>
                   <div className="font-display text-xl font-medium mt-3 text-mist">{step}</div>
                 </div>

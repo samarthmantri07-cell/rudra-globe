@@ -6,7 +6,7 @@ const Legal = ({ title, children }) => (
     <section className="mx-auto max-w-[820px] px-5 md:px-10 py-20 md:py-28">
       <Link to="/" className="inline-flex items-center gap-2 text-fog hover:text-mist text-sm mb-8 transition-colors"><ArrowLeft size={15} /> Back to home</Link>
       <h1 className="font-display text-4xl sm:text-5xl font-medium tracking-tight text-mist">{title}</h1>
-      <div className="mt-4 inline-block text-xs px-3 py-1.5 rounded-full bg-ink2 border border-white/15 text-fog">Draft — final legal text to be reviewed &amp; approved by Rudra Globe.</div>
+      <div className="mt-4 inline-block text-xs px-3 py-1.5 rounded-full bg-ink2 border border-navy/15 text-fog">Draft — final legal text to be reviewed &amp; approved by Rudra Globe.</div>
       <div className="mt-10 space-y-6 text-fog leading-relaxed">{children}</div>
     </section>
   </div>

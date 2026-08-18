@@ -50,7 +50,7 @@ export default function Navigation() {
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
         className={`fixed top-0 inset-x-0 z-50 transition-[background,border,box-shadow] duration-500 ${
           scrolled
-            ? "bg-ink1/80 backdrop-blur-xl border-b border-white/15"
+            ? "bg-ink1/80 backdrop-blur-xl border-b border-navy/15"
             : "bg-transparent border-b border-transparent"
         }`}
       >
@@ -85,7 +85,7 @@ export default function Navigation() {
             <Link
               to="/request-a-quote"
               data-testid="nav-quote-btn"
-              className="hidden sm:inline-flex items-center gap-2 bg-sky text-navy text-sm px-5 py-2.5 rounded-full hover:bg-white transition-colors group"
+              className="hidden sm:inline-flex items-center gap-2 bg-navy text-white text-sm px-5 py-2.5 rounded-full hover:bg-rblue transition-colors group"
             >
               Request a Quote
               <ArrowRight size={15} className="group-hover:translate-x-0.5 transition-transform" />

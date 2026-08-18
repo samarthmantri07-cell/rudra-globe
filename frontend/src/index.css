@@ -19,14 +19,14 @@ html.lenis, html.lenis body { height: auto; }
 body {
   margin: 0;
   font-family: "General Sans", ui-sans-serif, system-ui, sans-serif;
-  background: #0A1526;
-  color: #EDF2F9;
+  background: #F7F6F2;
+  color: #0B1B3D;
 }
 
 .font-display { font-family: "Cabinet Grotesk", "General Sans", sans-serif; }
 .font-mono-x { font-family: "JetBrains Mono", ui-monospace, monospace; }
 
-::selection { background: #8DB5E5; color: #0A1526; }
+::selection { background: #0B1B3D; color: #fff; }
 
 .grain::after {
   content: "";
@@ -45,25 +45,25 @@ body {
 
 @layer base {
   :root {
-    --background: 217 54% 9%;
-    --foreground: 213 50% 96%;
-    --card: 218 41% 13%;
-    --card-foreground: 213 50% 96%;
-    --popover: 218 41% 13%;
-    --popover-foreground: 213 50% 96%;
-    --primary: 213 60% 73%;
-    --primary-foreground: 217 54% 9%;
-    --secondary: 218 35% 18%;
-    --secondary-foreground: 213 50% 96%;
-    --muted: 218 30% 20%;
-    --muted-foreground: 214 22% 66%;
-    --accent: 213 60% 73%;
-    --accent-foreground: 217 54% 9%;
-    --destructive: 0 72% 55%;
+    --background: 40 20% 96%;
+    --foreground: 219 70% 14%;
+    --card: 0 0% 100%;
+    --card-foreground: 219 70% 14%;
+    --popover: 219 70% 14%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 219 70% 14%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 40 20% 92%;
+    --secondary-foreground: 219 70% 14%;
+    --muted: 40 12% 90%;
+    --muted-foreground: 215 20% 40%;
+    --accent: 211 61% 43%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 45%;
     --destructive-foreground: 0 0% 100%;
-    --border: 214 30% 24%;
-    --input: 214 30% 24%;
-    --ring: 213 60% 73%;
+    --border: 219 25% 86%;
+    --input: 219 25% 86%;
+    --ring: 219 70% 14%;
     --radius: 0.75rem;
   }
 }

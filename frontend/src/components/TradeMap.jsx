@@ -11,6 +11,7 @@ const H = 520;
 const projection = geoEqualEarth().scale(178).center([12, 8]).translate([W / 2, H / 2]);
 
 const INDIA = [78.9, 22];
+const CHINA = [104, 36];
 const REGIONS = [
   { name: "EUROPE", coord: [12, 50] },
   { name: "NORTH AMERICA", coord: [-96, 44] },
@@ -63,18 +64,19 @@ export default function TradeMap() {
           {({ geographies }) =>
             geographies.map((geo) => {
               const isIndia = geo.id === "356";
+              const isChina = geo.id === "156";
               return (
                 <Geography
                   key={geo.rsmKey}
                   geography={geo}
                   style={{
                     default: {
-                      fill: isIndia ? "#2C6BB0" : "#122A4B",
+                      fill: isIndia ? "#2C6BB0" : isChina ? "#1E4E86" : "#122A4B",
                       stroke: "#25467A",
                       strokeWidth: 0.5,
                       outline: "none",
                     },
-                    hover: { fill: isIndia ? "#3277c0" : "#173458", outline: "none" },
+                    hover: { fill: isIndia ? "#3277c0" : isChina ? "#255a97" : "#173458", outline: "none" },
                     pressed: { outline: "none" },
                   }}
                 />
@@ -143,6 +145,30 @@ export default function TradeMap() {
               </motion.text>
             </g>
           ))}
+
+          {/* China: secondary node connected to India origin */}
+          {(() => {
+            const cp = projection(CHINA);
+            const d = arcPath(io, cp, 0.5);
+            return (
+              <g>
+                <path d={d} fill="none" stroke="#8DB5E5" strokeWidth={1.4} strokeOpacity={0.4} strokeLinecap="round" />
+                <path d={d} fill="none" stroke="#CFE3F7" strokeWidth={1.5} strokeLinecap="round" strokeDasharray="4 10">
+                  <animate attributeName="stroke-dashoffset" from="0" to="-140" dur="5.4s" repeatCount="indefinite" />
+                </path>
+                <circle cx={cp[0]} cy={cp[1]} r={3.8} fill="#CFE3F7" />
+                <circle cx={cp[0]} cy={cp[1]} r={3.8} fill="none" stroke="#CFE3F7" strokeWidth={1}>
+                  <animate attributeName="r" values="3.8;10;3.8" dur="2.8s" repeatCount="indefinite" />
+                  <animate attributeName="opacity" values="0.7;0;0.7" dur="2.8s" repeatCount="indefinite" />
+                </circle>
+                <text x={cp[0] + 8} y={cp[1] - 6} fill="#E4EDF8" fontSize="11" letterSpacing="0.14em"
+                  style={{ fontFamily: "'General Sans', sans-serif", fontWeight: 600, paintOrder: "stroke" }}
+                  stroke="#0B1B3D" strokeWidth="2.4">
+                  CHINA
+                </text>
+              </g>
+            );
+          })()}
 
           {/* India origin: radial glow + pulse + core */}
           <circle cx={io[0]} cy={io[1]} r={26} fill="#8DB5E5" opacity={0.16} style={{ filter: "blur(6px)" }} />

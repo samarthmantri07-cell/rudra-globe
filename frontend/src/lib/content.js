@@ -27,7 +27,7 @@ export const contact = {
         "Near Wadeshwar Bhuvan, Sadashiv Peth,",
         "Pune, Maharashtra, India",
       ],
-      map: "https://www.google.com/maps/search/?api=1&query=Sadashiv+Peth+Pune+Maharashtra",
+      map: "https://www.google.com/maps/search/?api=1&query=Rudra+Globe+Sadashiv+Peth+Pune+Maharashtra",
     },
     {
       city: "Latur Office",
@@ -35,7 +35,7 @@ export const contact = {
         "1st Cross Kapad Line, Cloth Market, Ganj Golai,",
         "Latur, Maharashtra, India",
       ],
-      map: "https://www.google.com/maps/search/?api=1&query=Ganj+Golai+Latur+Maharashtra",
+      map: "https://www.google.com/maps/search/?api=1&query=Rudra+Globe+Ganj+Golai+Latur+Maharashtra",
     },
   ],
 };
@@ -102,13 +102,11 @@ export const services = [
     capabilities: [
       "Business Setup",
       "Market Research",
-      "Buyer & Supplier Sourcing",
       "Documentation",
       "Compliance",
       "Pricing",
       "Customs",
       "Logistics",
-      "International Payments",
       "Trade Procedures",
     ],
     meaning:
@@ -152,7 +150,7 @@ export const industries = [
     title: "Food & Processed Beverages",
     short: "Packaged foods, processed agro-items, dehydrated products and shelf-stable beverages.",
     products: ["Packaged Foods", "Processed Agro-Items", "Dehydrated Products", "Shelf-Stable Beverages"],
-    image: "https://images.unsplash.com/photo-1607301405390-d831c242f59b?crop=entropy&cs=srgb&fm=jpg&q=85&w=1600",
+    image: "https://images.pexels.com/photos/27939229/pexels-photo-27939229.jpeg?auto=compress&cs=tinysrgb&w=1600",
     logistics:
       "Food-grade shipments call for compliant documentation, certificates and packaging suited to shelf life and international standards.",
   },
@@ -169,12 +167,23 @@ export const industries = [
 ];
 
 export const values = [
-  { num: "01", title: "Integrity", desc: "We act honestly and hold ourselves to the highest ethical standards in every transaction." },
-  { num: "02", title: "Accountability", desc: "We take ownership of every shipment and every commitment we make to our clients." },
-  { num: "03", title: "Customer-Centricity", desc: "Your requirement leads the way. We build our coordination around your business." },
-  { num: "04", title: "Transparency", desc: "Clear communication and honest information at every stage of the trade journey." },
-  { num: "05", title: "Reliability", desc: "Consistent, dependable execution you can plan your business around." },
+  { num: "01", title: "Integrity", desc: "Honesty and fairness in every commercial transaction." },
+  { num: "02", title: "Accountability", desc: "Full responsibility for every shipment and client partnership." },
+  { num: "03", title: "Customer-Centricity", desc: "Our clients' sustainable growth drives everything we do." },
+  { num: "04", title: "Transparency", desc: "Absolute clarity in pricing, operational processes, and tracking." },
+  { num: "05", title: "Reliability", desc: "Consistent delivery on our promises with speed and precision." },
 ];
+
+export const about = {
+  mission:
+    "To facilitate global trade for exporters and importers, ensure transparent, timely, and cost-effective logistics solutions, and build long-term partnerships based on trust and accountability.",
+  vision:
+    "To become the most trusted global trade partner by revolutionizing the export-import industry with innovative, technology-driven, and customer-focused services.",
+  founderStory:
+    "Founded by Sanket Randad, who has mastered international market trade and logistics, Rudra Globe was born out of a passion for simplifying the complexities of global trade for businesses. Starting with a focused network of exporters and importers, we have grown into a dynamic logistics partner trusted across industrial products to agriculture products.",
+  overview:
+    "Rudra Globe — Export & Import Services is a leading trade and logistics partner based in India. We specialize in comprehensive freight forwarding, customs clearance, global trade finance, and consultancy. With our deep market expertise and expansive global partner network, we connect businesses with high-potential international markets through smart, reliable, and cost-effective solutions.",
+};
 
 export const whyUs = [
   "100% Documentation Accuracy",
@@ -185,7 +194,7 @@ export const whyUs = [
 ];
 
 export const sustainability = [
-  { title: "Paperless Workflow", desc: "Complete digital documentation across the trade lifecycle." },
+  { title: "Paperless Workflow", desc: "Maximum digital documentation across the trade lifecycle." },
   { title: "Optimized Transit Routes", desc: "Reducing unnecessary movement and the footprint that comes with it." },
   { title: "Eco-Friendly Packaging", desc: "Working with green supply-chain providers wherever possible." },
 ];

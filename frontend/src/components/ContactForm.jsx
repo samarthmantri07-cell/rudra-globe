@@ -5,7 +5,7 @@ import { submitContact } from "../lib/api";
 import { services } from "../lib/content";
 
 const field =
-  "w-full bg-transparent border-b border-white/15 py-3 text-mist placeholder-haze focus:border-sky focus:outline-none transition-colors";
+  "w-full bg-transparent border-b border-navy/15 py-3 text-mist placeholder-haze focus:border-navy focus:outline-none transition-colors";
 
 export default function ContactForm() {
   const [form, setForm] = useState({ name: "", company: "", email: "", phone: "", service: "", message: "" });
@@ -28,7 +28,7 @@ export default function ContactForm() {
   };
 
   return (
-    <div data-testid="contact-form-wrap" className="bg-surface rounded-2xl border border-white/15 p-7 md:p-10 shadow-[0_20px_60px_rgba(0,0,0,0.25)]">
+    <div data-testid="contact-form-wrap" className="bg-surface rounded-2xl border border-navy/15 p-7 md:p-10 shadow-[0_20px_60px_rgba(0,0,0,0.25)]">
       <AnimatePresence mode="wait">
         {status === "success" ? (
           <motion.div
@@ -62,7 +62,7 @@ export default function ContactForm() {
             </div>
             <div className="sm:col-span-2">
               <label className="text-xs tracking-wide text-fog">Service</label>
-              <select data-testid="contact-service" className={field} value={form.service} onChange={set("service")}>
+              <select data-testid="contact-service" className={`${field} [&>option]:bg-navy [&>option]:text-white`} value={form.service} onChange={set("service")}>
                 <option value="">Select a service</option>
                 {services.map((s) => <option key={s.slug} value={s.title}>{s.title}</option>)}
               </select>
@@ -79,7 +79,7 @@ export default function ContactForm() {
                 data-testid="contact-submit"
                 type="submit"
                 disabled={status === "loading"}
-                className="inline-flex items-center gap-2 bg-sky text-navy px-8 py-4 rounded-full hover:bg-white transition-colors group disabled:opacity-60"
+                className="inline-flex items-center gap-2 bg-navy text-white px-8 py-4 rounded-full hover:bg-rblue transition-colors group disabled:opacity-60"
               >
                 {status === "loading" ? "Sending…" : "Send Message"}
                 <ArrowRight size={17} className="group-hover:translate-x-1 transition-transform" />

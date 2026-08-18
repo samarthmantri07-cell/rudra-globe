@@ -6,7 +6,7 @@ import { submitQuote } from "../lib/api";
 import { services } from "../lib/content";
 
 const field =
-  "w-full bg-transparent border-b border-white/15 py-3 text-mist placeholder-haze focus:border-sky focus:outline-none transition-colors";
+  "w-full bg-transparent border-b border-navy/15 py-3 text-mist placeholder-haze focus:border-navy focus:outline-none transition-colors";
 const labelC = "text-xs tracking-wide text-fog";
 
 export default function QuoteRequest() {
@@ -39,14 +39,14 @@ export default function QuoteRequest() {
       <section className="mx-auto max-w-[1100px] px-5 md:px-10 py-16 md:py-24">
         <AnimatePresence mode="wait">
           {status === "success" ? (
-            <motion.div key="ok" data-testid="quote-success" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-ink2 rounded-2xl border border-white/15 p-12 text-center max-w-xl mx-auto">
+            <motion.div key="ok" data-testid="quote-success" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-ink2 rounded-2xl border border-navy/15 p-12 text-center max-w-xl mx-auto">
               <div className="w-16 h-16 rounded-full bg-navy text-white flex items-center justify-center mx-auto"><Check size={30} /></div>
               <h2 className="font-display text-4xl font-medium mt-6">Request received.</h2>
               <p className="text-fog mt-3">We'll get back to you shortly with next steps.</p>
-              <Link to="/" className="inline-flex items-center gap-2 mt-8 bg-sky text-navy px-7 py-3.5 rounded-full hover:bg-white transition-colors">Return home <ArrowRight size={16} /></Link>
+              <Link to="/" className="inline-flex items-center gap-2 mt-8 bg-navy text-white px-7 py-3.5 rounded-full hover:bg-rblue transition-colors">Return home <ArrowRight size={16} /></Link>
             </motion.div>
           ) : (
-            <motion.form key="form" onSubmit={submit} data-testid="quote-form" className="bg-ink2 rounded-2xl border border-white/15 p-7 md:p-12 shadow-[0_20px_60px_rgba(11,27,61,0.05)]">
+            <motion.form key="form" onSubmit={submit} data-testid="quote-form" className="bg-ink2 rounded-2xl border border-navy/15 p-7 md:p-12 shadow-[0_20px_60px_rgba(11,27,61,0.05)]">
               <div className="text-xs tracking-[0.2em] uppercase text-sky mb-6">Contact</div>
               <div className="grid sm:grid-cols-2 gap-6">
                 <div><label className={labelC}>Full Name *</label><input data-testid="quote-fullName" className={field} value={form.fullName} onChange={set("fullName")} required /></div>
@@ -59,7 +59,7 @@ export default function QuoteRequest() {
               <div className="flex flex-wrap gap-3">
                 {services.map((s) => (
                   <button type="button" key={s.slug} data-testid={`quote-service-${s.slug}`} onClick={() => setForm({ ...form, service: s.title })}
-                    className={`px-5 py-2.5 rounded-full text-sm border transition-colors ${form.service === s.title ? "bg-sky text-navy border-sky" : "border-white/20 text-fog hover:border-white/40"}`}>
+                    className={`px-5 py-2.5 rounded-full text-sm border transition-colors ${form.service === s.title ? "bg-navy text-white border-navy" : "border-navy/20 text-fog hover:border-white/40"}`}>
                     {s.title}
                   </button>
                 ))}
@@ -80,7 +80,7 @@ export default function QuoteRequest() {
 
               {status === "error" && <p className="text-destructive text-sm mt-6">Please complete the required fields (Name, Email, Phone).</p>}
 
-              <button data-testid="quote-submit" type="submit" disabled={status === "loading"} className="mt-10 inline-flex items-center gap-2 bg-sky text-navy px-9 py-4 rounded-full font-medium hover:bg-white transition-colors group disabled:opacity-60">
+              <button data-testid="quote-submit" type="submit" disabled={status === "loading"} className="mt-10 inline-flex items-center gap-2 bg-navy text-white px-9 py-4 rounded-full font-medium hover:bg-rblue transition-colors group disabled:opacity-60">
                 {status === "loading" ? "Submitting…" : "Request a Quote"}
                 <ArrowRight size={17} className="group-hover:translate-x-1 transition-transform" />
               </button>

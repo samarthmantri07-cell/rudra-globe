@@ -31,7 +31,7 @@ export default function IndustryDetail() {
             <Overline className="text-sky">Products we handle</Overline>
             <div className="mt-6 flex flex-wrap gap-3">
               {ind.products.map((p) => (
-                <span key={p} className="px-4 py-2 rounded-full border border-white/15 bg-white text-navy/80 text-sm">{p}</span>
+                <span key={p} className="px-4 py-2 rounded-full border border-navy/15 bg-white text-navy/80 text-sm">{p}</span>
               ))}
             </div>
           </div>
@@ -46,14 +46,14 @@ export default function IndustryDetail() {
         </div>
       </section>
 
-      <section className="bg-ink2 border-y border-white/15 py-20 md:py-28">
+      <section className="bg-ink2 border-y border-navy/15 py-20 md:py-28">
         <div className="mx-auto max-w-[1100px] px-5 md:px-10">
           <Overline className="text-sky">Relevant services</Overline>
           <h2 className="font-display text-3xl md:text-5xl font-medium tracking-tight mt-4 mb-12">How we support this sector.</h2>
           <div className="grid md:grid-cols-3 gap-4">
             {services.map((s, i) => (
               <Reveal key={s.slug} delay={i * 0.06}>
-                <Link to={`/services/${s.slug}`} className="group block rounded-xl border border-white/15 bg-ink1 p-7 h-full hover:-translate-y-1 transition-transform">
+                <Link to={`/services/${s.slug}`} className="group block rounded-xl border border-navy/15 bg-ink1 p-7 h-full hover:-translate-y-1 transition-transform">
                   <div className="font-mono-x text-sky text-sm">{s.num}</div>
                   <div className="font-display text-xl font-medium mt-3 text-mist">{s.title}</div>
                   <span className="inline-flex items-center gap-1 text-sky text-sm mt-4">Learn more <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" /></span>
