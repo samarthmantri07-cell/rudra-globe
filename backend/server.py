@@ -1,4 +1,4 @@
-from fastapi import FastAPI, APIRouter, HTTPException
+from fastapi import FastAPI, APIRouter, HTTPException, BackgroundTasks
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -188,7 +188,7 @@ async def root():
 
 
 @api_router.post("/quote")
-async def create_quote(payload: QuoteRequestCreate):
+async def create_quote(payload: QuoteRequestCreate, background_tasks: BackgroundTasks):
     enquiry = Enquiry(kind="quote", data=payload.model_dump())
     await db.enquiries.insert_one(enquiry.model_dump())
     d = payload.model_dump()
@@ -200,19 +200,19 @@ async def create_quote(payload: QuoteRequestCreate):
         _row("Requirements", d["message"]),
     ])
     owner_html = _wrap("New Quote Request", f'<table role="presentation" width="100%">{rows}</table>')
-    await send_email(to=EMAIL_OWNER, subject="New Rudra Globe Quote Request", html=owner_html)
+    background_tasks.add_task(send_email, to=EMAIL_OWNER, subject="New Rudra Globe Quote Request", html=owner_html)
     cust_html = _wrap("We received your enquiry",
                       f'<p style="color:#050B14;font-size:15px;line-height:1.6">Dear {escape(d["fullName"])},</p>'
                       f'<p style="color:#4A5568;font-size:14px;line-height:1.7">Thank you for reaching out to Rudra Globe. '
                       f'We have received your request regarding <strong>{escape(d["service"])}</strong> and our team will '
                       f'get back to you shortly to discuss your requirement.</p>'
                       f'<p style="color:#4A5568;font-size:14px;line-height:1.7">Warm regards,<br/>The Rudra Globe Team</p>')
-    await send_email(to=d["email"], subject="We received your Rudra Globe enquiry", html=cust_html)
+    background_tasks.add_task(send_email, to=d["email"], subject="We received your Rudra Globe enquiry", html=cust_html)
     return {"status": "success", "id": enquiry.id}
 
 
 @api_router.post("/contact")
-async def create_contact(payload: ContactCreate):
+async def create_contact(payload: ContactCreate, background_tasks: BackgroundTasks):
     enquiry = Enquiry(kind="contact", data=payload.model_dump())
     await db.enquiries.insert_one(enquiry.model_dump())
     d = payload.model_dump()
@@ -221,13 +221,13 @@ async def create_contact(payload: ContactCreate):
         _row("Phone", d["phone"]), _row("Service", d["service"]), _row("Message", d["message"]),
     ])
     owner_html = _wrap("New Contact Message", f'<table role="presentation" width="100%">{rows}</table>')
-    await send_email(to=EMAIL_OWNER, subject="New Rudra Globe Contact Message", html=owner_html)
+    background_tasks.add_task(send_email, to=EMAIL_OWNER, subject="New Rudra Globe Contact Message", html=owner_html)
     cust_html = _wrap("We received your message",
                       f'<p style="color:#050B14;font-size:15px;line-height:1.6">Dear {escape(d["name"])},</p>'
                       f'<p style="color:#4A5568;font-size:14px;line-height:1.7">Thank you for contacting Rudra Globe. '
                       f'Your message has been received and we will respond shortly.</p>'
                       f'<p style="color:#4A5568;font-size:14px;line-height:1.7">Warm regards,<br/>The Rudra Globe Team</p>')
-    await send_email(to=d["email"], subject="We received your Rudra Globe enquiry", html=cust_html)
+    background_tasks.add_task(send_email, to=d["email"], subject="We received your Rudra Globe enquiry", html=cust_html)
     return {"status": "success", "id": enquiry.id}
 
 
