@@ -39,7 +39,7 @@ export default function Navigation() {
     }
   };
 
-  const dark = scrolled;
+  const dark = true;
 
   return (
     <>
@@ -50,8 +50,8 @@ export default function Navigation() {
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
         className={`fixed top-0 inset-x-0 z-50 transition-[background,border,box-shadow] duration-500 ${
           scrolled
-            ? "bg-ink1/80 backdrop-blur-xl border-b border-navy/15"
-            : "bg-transparent border-b border-transparent"
+            ? "bg-ink1/85 backdrop-blur-xl border-b border-navy/15 shadow-[0_4px_30px_rgba(11,27,61,0.05)]"
+            : "bg-ink1/70 backdrop-blur-md border-b border-navy/10"
         }`}
       >
         <nav className="mx-auto max-w-[1400px] px-5 md:px-10 h-[68px] flex items-center justify-between">

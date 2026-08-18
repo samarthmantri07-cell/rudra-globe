@@ -18,7 +18,7 @@ export default function Home() {
   return (
     <div id="top" className="bg-ink1">
       {/* ================= HERO ================= */}
-      <section ref={heroRef} className="relative h-[100svh] min-h-[640px] overflow-hidden bg-navy">
+      <section ref={heroRef} className="relative h-[100svh] min-h-[640px] overflow-hidden bg-base">
         <motion.video
           style={{ y: videoY, scale: videoScale }}
           className="absolute inset-0 w-full h-full object-cover"
@@ -29,31 +29,32 @@ export default function Home() {
           autoPlay
           playsInline
         />
-        <div className="absolute inset-0 bg-navy/50" />
-        <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/60 to-navy/30" />
-        <div className="absolute inset-0 bg-gradient-to-r from-navy/70 via-navy/20 to-transparent" />
-        <div className="relative z-[2] h-full mx-auto max-w-[1400px] px-5 md:px-10 flex flex-col justify-end pb-20 md:pb-28 [text-shadow:0_2px_24px_rgba(5,11,20,0.55)]">
-          <Reveal delay={0.1}><Overline className="text-sky">Rudra Globe — Universal Trade Partner</Overline></Reveal>
-          <h1 className="font-display text-white font-extrabold tracking-tighter leading-[0.92] text-6xl sm:text-8xl lg:text-[8.5rem] mt-5">
-            <MaskedHeading immediate lines={["GLOBAL TRADE."]} delay={0.2} />
-            <MaskedHeading immediate lines={["SIMPLIFIED."]} delay={0.34} className="text-sky" />
+        <div className="absolute inset-0 bg-base/25" />
+        <div className="absolute inset-0 bg-gradient-to-r from-base via-base/85 to-base/10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-base via-base/40 to-transparent" />
+        <div className="relative z-[2] h-full mx-auto max-w-[1400px] px-5 md:px-10 flex flex-col justify-end pb-20 md:pb-28">
+          <Reveal delay={0.1}><Overline className="text-sky">Rudra Globe</Overline></Reveal>
+          <h1 className="font-display text-navy font-extrabold tracking-tighter leading-[0.9] text-6xl sm:text-8xl lg:text-[8.5rem] mt-5">
+            <MaskedHeading immediate lines={["UNIVERSAL"]} delay={0.2} />
+            <MaskedHeading immediate lines={["TRADE"]} delay={0.32} />
+            <MaskedHeading immediate lines={["PARTNER"]} delay={0.44} className="text-sky" />
           </h1>
           <Reveal delay={0.7} className="mt-7 max-w-xl">
-            <p className="text-white/90 text-base md:text-lg leading-relaxed">
+            <p className="text-navy/80 text-base md:text-lg leading-relaxed font-medium">
               Freight forwarding, customs clearance and export-import consultancy — helping businesses move
               confidently across borders.
             </p>
           </Reveal>
           <Reveal delay={0.85} className="mt-9 flex flex-wrap gap-4">
-            <Link data-testid="hero-quote-btn" to="/request-a-quote" className="inline-flex items-center gap-2 bg-white text-navy px-7 py-4 rounded-full font-medium hover:bg-sky transition-colors group">
+            <Link data-testid="hero-quote-btn" to="/request-a-quote" className="inline-flex items-center gap-2 bg-navy text-white px-7 py-4 rounded-full font-medium hover:bg-rblue transition-colors group">
               Request a Quote <ArrowRight size={17} className="group-hover:translate-x-1 transition-transform" />
             </Link>
-            <a data-testid="hero-services-btn" href="#services" className="inline-flex items-center gap-2 border border-white/30 text-white px-7 py-4 rounded-full font-medium hover:bg-white/10 transition-colors">
+            <a data-testid="hero-services-btn" href="#services" className="inline-flex items-center gap-2 border border-navy/25 text-navy px-7 py-4 rounded-full font-medium hover:bg-navy/5 transition-colors">
               Explore Services
             </a>
           </Reveal>
         </div>
-        <div className="absolute bottom-6 right-5 md:right-10 z-[2] flex items-center gap-3 text-white/60">
+        <div className="absolute bottom-6 right-5 md:right-10 z-[2] flex items-center gap-3 text-navy/50">
           <span className="text-[10px] tracking-[0.3em] uppercase">Scroll to explore</span>
           <motion.div animate={{ y: [0, 6, 0] }} transition={{ duration: 1.6, repeat: Infinity }}><ArrowDown size={16} /></motion.div>
         </div>
