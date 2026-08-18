@@ -23,7 +23,9 @@ Build the official cinematic digital experience for **RUDRA GLOBE — Export & I
 - No fabricated customers/testimonials/stats; no fake tracking.
 
 ## Implemented (2026-06)
-- Full cinematic dark website with all sections, animations (masked line reveals, staggered reveals, parallax hero, animated India-centric trade map), premium motion.
+- Full cinematic dark website with all sections, animations (masked line reveals, staggered reveals, parallax hero, animated world-map trade routes), premium motion.
+- **Global Trade upgrade**: replaced abstract dots with a real recognizable world map (react-simple-maps + d3-geo, world-110m bundled locally). India highlighted as origin with pulsing node; six curved animated trade routes (flowing dashed lines + moving particles) to Europe, North/South America, Africa, Middle East, Asia-Pacific; region labels with navy halo; graticule + sphere; radial glow; factual disclaimer retained (no fake country claims).
+- **The Company upgrade**: editorial split layout with a clipped-reveal port image (scale + clip-path), animated divider line and ghost section numeral, existing copy preserved.
 - Backend quote/contact endpoints + Emergent Resend emails (background dispatch), MongoDB storage, email safety validation.
 - Two feedback rounds applied: (1) readability/contrast fixes; (2) full conversion to premium dark navy design system.
 - Testing (iteration_2): backend 100% (5/5), frontend 100%; readability audit = 0 low-contrast nodes across all pages at 1440px + 390px; all links/forms verified.

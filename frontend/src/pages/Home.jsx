@@ -65,23 +65,54 @@ export default function Home() {
       </div>
 
       {/* ================= COMPANY INTRO (01) ================= */}
-      <section id="about" className="relative bg-ink1 py-24 md:py-36">
-        <div className="mx-auto max-w-[1400px] px-5 md:px-10 grid lg:grid-cols-12 gap-12 items-end">
-          <div className="lg:col-span-7">
+      <section id="about" className="relative bg-ink1 py-24 md:py-36 overflow-hidden">
+        <div className="mx-auto max-w-[1400px] px-5 md:px-10 grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div className="lg:col-span-6">
             <Overline className="text-sky">01 — The Company</Overline>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.02] mt-5">
               <MaskedHeading lines={["ONE PARTNER.", "FROM ORIGIN", "TO DESTINATION."]} />
             </h2>
+            <Reveal delay={0.2}>
+              <p className="text-fog text-lg leading-relaxed mt-8 max-w-xl">
+                Rudra Globe connects businesses to international markets — planning routes, preparing documentation
+                and coordinating movement across air, sea and land, so trade feels less like logistics and more
+                like momentum.
+              </p>
+              <div className="mt-8 flex items-center gap-4">
+                <motion.div
+                  className="h-px bg-sky/50"
+                  initial={{ width: 0 }}
+                  whileInView={{ width: 64 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
+                />
+                <p className="text-fog text-sm">Based in Pune &amp; Latur, Maharashtra, India.</p>
+              </div>
+            </Reveal>
           </div>
-          <Reveal delay={0.2} className="lg:col-span-5">
-            <p className="text-fog text-lg leading-relaxed">
-              Rudra Globe connects businesses to international markets — planning routes, preparing documentation
-              and coordinating movement across air, sea and land, so trade feels less like logistics and more
-              like momentum.
-            </p>
-            <div className="mt-6 h-px w-full bg-navy/10" />
-            <p className="mt-6 text-fog text-sm">Based in Pune &amp; Latur, Maharashtra, India.</p>
-          </Reveal>
+
+          <div className="lg:col-span-6 relative">
+            <div className="pointer-events-none absolute -top-10 -right-2 md:-right-6 font-display font-extrabold text-[120px] md:text-[180px] leading-none text-white/[0.04] select-none">01</div>
+            <motion.div
+              className="relative rounded-2xl overflow-hidden border border-white/10"
+              initial={{ clipPath: "inset(0 0 100% 0)", opacity: 0.4 }}
+              whileInView={{ clipPath: "inset(0 0 0% 0)", opacity: 1 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <motion.img
+                src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400"
+                alt="Port terminal with stacked shipping containers"
+                className="w-full h-[340px] md:h-[440px] object-cover"
+                initial={{ scale: 1.12 }}
+                whileInView={{ scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-navy/70 via-transparent to-transparent" />
+              <div className="absolute bottom-5 left-5 text-xs tracking-[0.2em] uppercase text-white/80">Freight · Customs · Consultancy</div>
+            </motion.div>
+          </div>
         </div>
       </section>
 
@@ -129,20 +160,28 @@ export default function Home() {
       </section>
 
       {/* ================= GLOBAL TRADE MAP ================= */}
-      <section className="relative bg-navy text-white grain overflow-hidden py-24 md:py-36">
-        <div className="relative z-[2] mx-auto max-w-[1400px] px-5 md:px-10 grid lg:grid-cols-12 gap-12 items-center">
+      <section id="global-trade" className="relative bg-navy text-white grain overflow-hidden py-24 md:py-36">
+        <div className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 w-[70%] h-[70%] rounded-full opacity-60" style={{ background: "radial-gradient(circle, rgba(141,181,229,0.10) 0%, rgba(11,27,61,0) 70%)" }} />
+        <div className="relative z-[2] mx-auto max-w-[1400px] px-5 md:px-10 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-4">
             <Overline className="text-sky">Global trade</Overline>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight mt-4 leading-[1.02]">
               <MaskedHeading lines={["MOVING", "BUSINESS", "ACROSS", "BORDERS."]} />
             </h2>
-            <p className="text-white/60 mt-6 max-w-sm leading-relaxed">
+            <p className="text-white/70 mt-6 max-w-sm leading-relaxed">
               From a single point in India, we coordinate movement outward — a visual representation of trade
               in motion, not a claim of markets served.
             </p>
+            <div className="mt-8 flex flex-wrap gap-5 text-xs text-white/60">
+              <span className="inline-flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-full bg-white" /> India origin</span>
+              <span className="inline-flex items-center gap-2"><span className="w-5 h-px bg-sky" /> Trade route</span>
+              <span className="inline-flex items-center gap-2"><span className="w-2 h-2 rounded-full bg-[#CFE3F7]" /> World region</span>
+            </div>
           </div>
           <div className="lg:col-span-8">
-            <TradeMap />
+            <div className="relative rounded-2xl border border-white/10 bg-white/[0.02] p-3 md:p-5">
+              <TradeMap />
+            </div>
           </div>
         </div>
       </section>

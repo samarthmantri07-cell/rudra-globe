@@ -1,83 +1,170 @@
+import { useMemo } from "react";
 import { motion } from "framer-motion";
+import { geoEqualEarth } from "d3-geo";
+import { ComposableMap, Geographies, Geography, Graticule, Sphere } from "react-simple-maps";
 
-// Abstract, India-centric trade routes. No country labels / no fabricated markets.
-const CX = 640; // India origin (approx)
-const CY = 250;
+const GEO_URL = "/assets/world-110m.json";
+const W = 980;
+const H = 520;
 
-const nodes = [
-  { x: 250, y: 150 },
-  { x: 360, y: 320 },
-  { x: 520, y: 110 },
-  { x: 820, y: 175 },
-  { x: 880, y: 330 },
-  { x: 470, y: 400 },
-  { x: 160, y: 300 },
+// Shared projection so custom overlays (routes, nodes, labels) align with the map.
+const projection = geoEqualEarth().scale(178).center([12, 8]).translate([W / 2, H / 2]);
+
+const INDIA = [78.9, 22];
+const REGIONS = [
+  { name: "EUROPE", coord: [12, 50] },
+  { name: "NORTH AMERICA", coord: [-96, 44] },
+  { name: "SOUTH AMERICA", coord: [-58, -14] },
+  { name: "AFRICA", coord: [22, 2] },
+  { name: "MIDDLE EAST", coord: [46, 27] },
+  { name: "ASIA-PACIFIC", coord: [141, -26] },
 ];
 
-function arc(from, to, i) {
-  const mx = (from.x + to.x) / 2;
-  const my = (from.y + to.y) / 2 - 70 - i * 6;
-  return `M ${from.x} ${from.y} Q ${mx} ${my} ${to.x} ${to.y}`;
+function arcPath(a, b, lift = 0.28) {
+  const mx = (a[0] + b[0]) / 2;
+  const my = (a[1] + b[1]) / 2;
+  const dx = b[0] - a[0];
+  const dy = b[1] - a[1];
+  const dist = Math.sqrt(dx * dx + dy * dy);
+  const cx = mx;
+  const cy = my - dist * lift - 24;
+  return `M ${a[0]} ${a[1]} Q ${cx} ${cy} ${b[0]} ${b[1]}`;
 }
 
 export default function TradeMap() {
+  const io = projection(INDIA);
+  const routes = useMemo(
+    () =>
+      REGIONS.map((r) => {
+        const p = projection(r.coord);
+        return { ...r, p, d: arcPath(io, p) };
+      }),
+    [io]
+  );
+
   return (
-    <svg viewBox="0 0 1000 500" className="w-full h-auto" role="img" aria-label="Abstract international trade routes centred on India">
-      <defs>
-        <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#8DB5E5" stopOpacity="0.35" />
-          <stop offset="100%" stopColor="#8DB5E5" stopOpacity="0" />
-        </radialGradient>
-      </defs>
+    <motion.div
+      className="relative w-full"
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 1 }}
+    >
+      <ComposableMap
+        projection={projection}
+        width={W}
+        height={H}
+        style={{ width: "100%", height: "auto" }}
+        aria-label="Animated world map showing trade routes originating from India"
+      >
+        <Sphere stroke="#1b3557" strokeWidth={0.6} fill="transparent" />
+        <Graticule stroke="#173052" strokeWidth={0.4} />
+        <Geographies geography={GEO_URL}>
+          {({ geographies }) =>
+            geographies.map((geo) => {
+              const isIndia = geo.id === "356";
+              return (
+                <Geography
+                  key={geo.rsmKey}
+                  geography={geo}
+                  style={{
+                    default: {
+                      fill: isIndia ? "#2C6BB0" : "#122A4B",
+                      stroke: "#25467A",
+                      strokeWidth: 0.5,
+                      outline: "none",
+                    },
+                    hover: { fill: isIndia ? "#3277c0" : "#173458", outline: "none" },
+                    pressed: { outline: "none" },
+                  }}
+                />
+              );
+            })
+          }
+        </Geographies>
 
-      {/* dotted world field */}
-      {Array.from({ length: 22 }).map((_, r) =>
-        Array.from({ length: 44 }).map((_, c) => {
-          const x = 30 + c * 22;
-          const y = 30 + r * 20;
-          return <circle key={`${r}-${c}`} cx={x} cy={y} r="1.1" fill="#ffffff" opacity="0.08" />;
-        })
-      )}
+        {/* Routes + moving particles */}
+        <g>
+          {routes.map((r, i) => (
+            <g key={r.name}>
+              <path
+                d={r.d}
+                fill="none"
+                stroke="#8DB5E5"
+                strokeWidth={1.5}
+                strokeOpacity={0.4}
+                strokeLinecap="round"
+              />
+              <path
+                d={r.d}
+                fill="none"
+                stroke="#CFE3F7"
+                strokeWidth={1.6}
+                strokeLinecap="round"
+                strokeDasharray="4 10"
+              >
+                <animate attributeName="stroke-dashoffset" from="0" to="-140" dur={`${5 + i * 0.6}s`} repeatCount="indefinite" />
+              </path>
+              {/* destination node */}
+              <motion.circle
+                cx={r.p[0]}
+                cy={r.p[1]}
+                r={3.4}
+                fill="#CFE3F7"
+                initial={{ scale: 0, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ delay: 1.4 + i * 0.22, duration: 0.5 }}
+              />
+              <circle cx={r.p[0]} cy={r.p[1]} r={3.4} fill="none" stroke="#CFE3F7" strokeWidth={1}>
+                <animate attributeName="r" values="3.4;9;3.4" dur="3s" repeatCount="indefinite" begin={`${1.6 + i * 0.2}s`} />
+                <animate attributeName="opacity" values="0.7;0;0.7" dur="3s" repeatCount="indefinite" begin={`${1.6 + i * 0.2}s`} />
+              </circle>
+              {/* moving particle (SMIL, no extra libs) */}
+              <circle r={2.6} fill="#ffffff">
+                <animateMotion dur={`${4 + i * 0.4}s`} repeatCount="indefinite" path={r.d} begin={`${1.6 + i * 0.2}s`} />
+                <animate attributeName="opacity" values="0;1;1;0" dur={`${4 + i * 0.4}s`} repeatCount="indefinite" begin={`${1.6 + i * 0.2}s`} />
+              </circle>
+              {/* region label */}
+              <motion.text
+                x={r.p[0]}
+                y={r.p[1] - 13}
+                textAnchor="middle"
+                fill="#E4EDF8"
+                fontSize="11"
+                letterSpacing="0.14em"
+                style={{ fontFamily: "'General Sans', sans-serif", fontWeight: 600, paintOrder: "stroke" }}
+                stroke="#0B1B3D"
+                strokeWidth="2.4"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 1.7 + i * 0.22, duration: 0.6 }}
+              >
+                {r.name}
+              </motion.text>
+            </g>
+          ))}
 
-      {/* arcs */}
-      {nodes.map((n, i) => (
-        <g key={i}>
-          <motion.path
-            d={arc({ x: CX, y: CY }, n, i)}
-            fill="none"
-            stroke="#8DB5E5"
-            strokeWidth="1.4"
-            strokeOpacity="0.6"
-            initial={{ pathLength: 0, opacity: 0 }}
-            whileInView={{ pathLength: 1, opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.6, delay: 0.3 + i * 0.18, ease: "easeInOut" }}
-          />
+          {/* India origin: radial glow + pulse + core */}
+          <circle cx={io[0]} cy={io[1]} r={26} fill="#8DB5E5" opacity={0.16} style={{ filter: "blur(6px)" }} />
+          <circle cx={io[0]} cy={io[1]} fill="none" stroke="#8DB5E5" strokeWidth={1.2}>
+            <animate attributeName="r" values="5;28;5" dur="2.6s" repeatCount="indefinite" />
+            <animate attributeName="opacity" values="0.6;0;0.6" dur="2.6s" repeatCount="indefinite" />
+          </circle>
           <motion.circle
-            cx={n.x}
-            cy={n.y}
-            r="3.5"
-            fill="#8DB5E5"
-            initial={{ scale: 0, opacity: 0 }}
-            whileInView={{ scale: 1, opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 1 + i * 0.18, duration: 0.5 }}
+            cx={io[0]} cy={io[1]} r={5} fill="#ffffff"
+            initial={{ scale: 0 }} animate={{ scale: 1 }}
+            transition={{ delay: 0.5, duration: 0.6, ease: "backOut" }}
           />
+          <motion.text
+            x={io[0] + 11} y={io[1] + 4} fill="#ffffff" fontSize="12" letterSpacing="0.16em"
+            style={{ fontFamily: "'General Sans', sans-serif", fontWeight: 700 }}
+            initial={{ opacity: 0 }} animate={{ opacity: 0.96 }}
+            transition={{ delay: 0.7, duration: 0.6 }}
+          >
+            INDIA
+          </motion.text>
         </g>
-      ))}
-
-      {/* India origin */}
-      <circle cx={CX} cy={CY} r="46" fill="url(#glow)" />
-      <motion.circle
-        cx={CX} cy={CY} r="6" fill="#fff"
-        initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }}
-        transition={{ duration: 0.6, ease: "backOut" }}
-      />
-      <circle cx={CX} cy={CY} r="6" fill="none" stroke="#8DB5E5" strokeWidth="1.5">
-        <animate attributeName="r" values="6;34" dur="2.4s" repeatCount="indefinite" />
-        <animate attributeName="opacity" values="0.7;0" dur="2.4s" repeatCount="indefinite" />
-      </circle>
-      <text x={CX + 14} y={CY + 4} fill="#ffffff" fontSize="13" opacity="0.7" fontFamily="'General Sans', sans-serif">India</text>
-    </svg>
+      </ComposableMap>
+    </motion.div>
   );
 }
