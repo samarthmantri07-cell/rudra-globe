@@ -1,0 +1,139 @@
+{
+  "theme_details": {
+    "vibe": "Award-worthy (Awwwards level), premium international logistics, cinematic storytelling, high-end editorial web design, smooth motion.",
+    "anti_patterns": [
+      "Cyberpunk, neon, gamer, sci-fi, dark futuristic vibes",
+      "Generic logistics templates",
+      "Purple, pink, or overly vibrant neon colors",
+      "Overused defaults like Inter or Roboto for primary headings",
+      "Generic 'SaaS Blue'",
+      "Center-everything layouts"
+    ]
+  },
+  "colors": {
+    "backgrounds": {
+      "base": "#F7F6F2",
+      "white": "#FFFFFF",
+      "deep_navy": "#0B1B3D",
+      "professional_blue": "#1A4073"
+    },
+    "brand": {
+      "primary": "#0B1B3D",
+      "secondary": "#1A4073",
+      "accent": "#8DB5E5"
+    },
+    "text": {
+      "primary_on_light": "#050B14",
+      "secondary_on_light": "#4A5568",
+      "primary_on_dark": "#FFFFFF",
+      "secondary_on_dark": "#A0AEC0",
+      "accent": "#8DB5E5"
+    },
+    "rhythm": "Alternate section backgrounds: Base Off-White (#F7F6F2) -> White (#FFFFFF) -> Deep Navy (#0B1B3D) -> Cinematic Image with overlay. Use dark backgrounds for high-impact sections (Video Intro, Hero, CTA)."
+  },
+  "typography": {
+    "fonts": {
+      "headings": "Cabinet Grotesk, sans-serif",
+      "body": "Geist, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "scale": {
+      "h1": "text-5xl sm:text-6xl lg:text-7xl tracking-tighter leading-none font-medium",
+      "h2": "text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-tight font-medium",
+      "h3": "text-2xl sm:text-3xl tracking-tight font-medium",
+      "body": "text-base md:text-lg leading-relaxed text-secondary_on_light",
+      "overline": "text-xs tracking-[0.2em] uppercase font-semibold text-accent"
+    },
+    "notes": "Ensure high-contrast typography. Use tight tracking for headings and wide tracking for small overlines. Do NOT use Inter or Roboto for headings."
+  },
+  "spacing_and_layout": {
+    "spacing_system": "Generous Spacing Philosophy: p-12, p-16, p-24, p-32. Use 2-3x more spacing than typical corporate sites.",
+    "grid_system": "Use The Bento/Tetris Grid for Services and Industries. Asymmetry creates tension and interest. col-span-8 for main visual, col-span-4 for supporting text.",
+    "alignment": "Left-align dense text and headings. Avoid standard center-aligned Bootstrap columns."
+  },
+  "component_rules": {
+    "buttons": {
+      "style": "Pill-shaped or sharp rectangular. Deep Navy (#0B1B3D) background with White text for primary. Subtle sky blue (#8DB5E5) hover state. Include an arrow icon (lucide-react 'ArrowRight') that translates slightly on hover.",
+      "padding": "px-6 py-3 md:px-8 md:py-4 text-sm font-medium tracking-wide"
+    },
+    "cards": {
+      "style": "Moderate sophisticated border radius (rounded-xl to rounded-2xl), very subtle shadows (shadow-sm or shadow-[0_8px_30px_rgb(0,0,0,0.04)]), thin low-contrast borders (border-[#0B1B3D]/10). Minimal gradients.",
+      "hover": "Slight lift (-translate-y-1) and subtle shadow increase."
+    },
+    "navigation": {
+      "style": "Sticky floating navigation. Starts transparent at top, transitions to backdrop-blur-xl bg-[#F7F6F2]/80 on scroll. Deep Navy text. MUST not be fully transparent when content scrolls underneath."
+    },
+    "forms": {
+      "style": "Clean, editorial form fields. border-b border-[#0B1B3D]/20 instead of full boxed inputs, or minimal rounded-lg boxes. Use Shadcn components but style them to look high-end and cinematic."
+    }
+  },
+  "motion_and_interactions": {
+    "libraries": ["framer-motion", "lenis"],
+    "principles": [
+      "Smooth Scrolling (Lenis is MANDATORY).",
+      "Line-by-line masked text reveals for Hero and H2s.",
+      "Subtle parallax on large cinematic imagery.",
+      "Micro-interactions on hover (arrows moving, numbers changing, image scale up inside clipped frames)."
+    ]
+  },
+  "signature_moments": {
+    "video_intro": "Cinematic pre-loader sequence (Full screen Deep Navy -> 'RUDRA GLOBE' logo reveal -> 'EXPORT & IMPORT SERVICES' -> 'UNIVERSAL TRADE PARTNER' -> slide up to reveal homepage).",
+    "masked_hero": "Kinetic hero with masked line-by-line headline reveal: 'GLOBAL TRADE. SIMPLIFIED.'",
+    "editorial_marquee": "Slow-moving editorial ribbon with logistics capabilities (e.g., FREIGHT FORWARDING • CUSTOMS CLEARANCE • AGRO-COMMODITIES). Use Geist font, wide tracking.",
+    "interactive_values": "Values section where the large background number (01, 02, 03) changes/animates when hovering over the corresponding value text.",
+    "manifesto_chapters": "Numbered editorial manifesto chapters (01. THE APPROACH, 02. THE COMMITMENT) with structural typography.",
+    "global_trade_map": "Animated global trade map (India-centric). Use react-globe.gl or a stylized SVG path animation with Framer Motion."
+  },
+  "3d_libraries": {
+    "react-globe.gl": "Use for the animated global trade map (India-centric). Ensure it has a transparent background to blend perfectly with the deep navy container.",
+    "framer-motion": "For cinematic text reveals, page transitions, and interactive value number changes."
+  },
+  "image_urls": {
+    "hero_freight": {
+      "url": "https://images.unsplash.com/photo-1552207802-77bcb0d13122?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDR8MHwxfHNlYXJjaHwzfHxjYXJnbyUyMHNoaXAlMjBvY2VhbnxlbnwwfHx8fDE3ODcwNTc0ODd8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Cinematic cargo ship in the ocean (Hero / Freight Forwarding)",
+      "category": "Hero Background / Freight Forwarding Service"
+    },
+    "logistics_aerial": {
+      "url": "https://images.pexels.com/photos/36112907/pexels-photo-36112907.jpeg",
+      "description": "Aerial view of multiple cargo ships",
+      "category": "Capabilities / About Us"
+    },
+    "agriculture": {
+      "url": "https://images.pexels.com/photos/5980/food-sunset-love-field.jpg",
+      "description": "Sunset over wheat field",
+      "category": "Industries: Agriculture & Agro-Commodities"
+    },
+    "industrial_goods": {
+      "url": "https://images.unsplash.com/photo-1496247749665-49cf5b1022e9?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODl8MHwxfHNlYXJjaHwyfHxpbmR1c3RyaWFsJTIwbWFjaGluZXJ5JTIwZmFjdG9yeXxlbnwwfHx8fDE3ODcwNTc0OTd8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Industrial machinery inside a large factory",
+      "category": "Industries: Industrial Goods & Machinery"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Build the complete cinematic journey: VIDEO INTRO -> BRAND REVEAL -> HERO -> SERVICES -> COMPANY -> CAPABILITIES -> INDUSTRIES -> VALUES -> SUSTAINABILITY -> CONTACT.",
+    "Implement the initial loader using a full-screen div that animates out using Framer Motion after the sequence finishes.",
+    "Use Cabinet Grotesk for Headings and Geist for Body. Install them or load via Google Fonts/fontsource.",
+    "The Hero section must feature 'GLOBAL TRADE. SIMPLIFIED.' with Framer Motion masked line reveals and a dark overlay (bg-black/40) over the hero_freight image.",
+    "For the animated map, use react-globe.gl. Center it on India, add pulsing arcs to major global ports (Dubai, Singapore, Rotterdam, NY).",
+    "Create an interactive Values section where hovering over a value updates a massive number (01, 02...) in the background.",
+    "Include a Floating WhatsApp button fixed to the bottom right.",
+    "Build a large premium footer with a cinematic CTA ('Ready to move the world?').",
+    "Ensure all interactive elements have data-testid attributes for testing.",
+    "Do not use generic 'card' looks. Emphasize clipped image frames and editorial bento grid layouts."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "You tend to converge toward generic, 'on distribution' outputs. Avoid this: make creative, distinctive frontends that surprise and delight.",
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients.",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur).",
+    "You MUST NOT apply universal transition. Eg: transition: all. Always add transitions for specific interactive elements.",
+    "You MUST NOT center align the app container, ie do not add .App { text-align: center; } in the css file.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations. Static = dead.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Subtle grain textures, noise overlays, custom cursors, selection states, and loading animations: separates good from extraordinary.",
+    "NEVER use placeholder URLs (via.placeholder.com). Use the provided image_urls.",
+    "All interactive and key informational elements MUST include a data-testid attribute to facilitate robust automated testing."
+  ]
+}
