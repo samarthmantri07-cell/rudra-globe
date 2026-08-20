@@ -29,30 +29,29 @@ export default function Home() {
           autoPlay
           playsInline
         />
-        <div className="absolute inset-0 bg-base/25" />
-        <div className="absolute inset-0 bg-gradient-to-r from-base via-base/85 to-base/10" />
-        <div className="absolute inset-0 bg-gradient-to-t from-base via-base/40 to-transparent" />
-        <div className="relative z-[2] h-full mx-auto max-w-[1400px] px-5 md:px-10 flex flex-col justify-end pb-20 md:pb-28">
+        <div className="absolute inset-0 bg-gradient-to-r from-base via-base/55 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-base/45 via-transparent to-transparent" />
+        <div className="relative z-[2] h-full mx-auto max-w-[1400px] px-5 md:px-10 flex flex-col justify-center pt-20 pb-12">
           <Reveal delay={0.1}><Overline className="text-sky">Rudra Globe</Overline></Reveal>
-          <h1 className="font-display text-navy font-extrabold tracking-tighter leading-[0.9] text-6xl sm:text-8xl lg:text-[8.5rem] mt-5">
+          <h1 className="font-display text-navy font-extrabold tracking-tighter leading-[0.9] text-6xl sm:text-7xl lg:text-8xl mt-5">
             <MaskedHeading immediate lines={["UNIVERSAL"]} delay={0.2} />
             <MaskedHeading immediate lines={["TRADE"]} delay={0.32} />
             <MaskedHeading immediate lines={["PARTNER"]} delay={0.44} className="text-sky" />
           </h1>
-          <Reveal delay={0.7} className="mt-7 max-w-xl">
+          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.7, ease: [0.22, 1, 0.36, 1] }} className="mt-7 max-w-xl">
             <p className="text-navy/80 text-base md:text-lg leading-relaxed font-medium">
-              Freight forwarding, customs clearance and export-import consultancy — helping businesses move
+              Freight forwarding, custom clearance and export-import consultancy — helping businesses move
               confidently across borders.
             </p>
-          </Reveal>
-          <Reveal delay={0.85} className="mt-9 flex flex-wrap gap-4">
+          </motion.div>
+          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.9, ease: [0.22, 1, 0.36, 1] }} className="mt-9 flex flex-wrap gap-4">
             <Link data-testid="hero-quote-btn" to="/request-a-quote" className="inline-flex items-center gap-2 bg-navy text-white px-7 py-4 rounded-full font-medium hover:bg-rblue transition-colors group">
               Request a Quote <ArrowRight size={17} className="group-hover:translate-x-1 transition-transform" />
             </Link>
             <a data-testid="hero-services-btn" href="#services" className="inline-flex items-center gap-2 border border-navy/25 text-navy px-7 py-4 rounded-full font-medium hover:bg-navy/5 transition-colors">
               Explore Services
             </a>
-          </Reveal>
+          </motion.div>
         </div>
         <div className="absolute bottom-6 right-5 md:right-10 z-[2] flex items-center gap-3 text-navy/50">
           <span className="text-[10px] tracking-[0.3em] uppercase">Scroll to explore</span>
@@ -62,7 +61,7 @@ export default function Home() {
 
       {/* ================= MARQUEE ================= */}
       <div className="bg-ink1 border-y border-navy/15 py-8 text-mist">
-        <Marquee items={["FREIGHT FORWARDING", "CUSTOMS CLEARANCE", "AGRO-COMMODITIES", "CONSULTANCY", "MULTIMODAL TRANSPORT"]} />
+        <Marquee items={["FREIGHT FORWARDING", "CUSTOM CLEARANCE", "AGRO-COMMODITIES", "CONSULTANCY", "MULTIMODAL TRANSPORT"]} />
       </div>
 
       {/* ================= COMPANY INTRO (01) ================= */}

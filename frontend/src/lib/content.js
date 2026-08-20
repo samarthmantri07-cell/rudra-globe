@@ -12,10 +12,10 @@ export const company = {
 };
 
 export const contact = {
-  phone: "+91 9356472705",
-  whatsapp: "919404713150",
-  whatsappDisplay: "+91 9404713150",
-  email: "rudraglobeltr@gmail.com",
+  phone: "+91 91852 72705",
+  whatsapp: "919185272705",
+  whatsappDisplay: "+91 91852 72705",
+  email: "rudraglobesm@gmail.com",
   instagram: "https://instagram.com/rudraglobe",
   instagramHandle: "RUDRAGLOBE",
   linkedin: "https://www.linkedin.com/company/rudraglobe/",
@@ -68,7 +68,7 @@ export const services = [
   {
     slug: "customs-clearance",
     num: "02",
-    title: "Customs Clearance & Compliance",
+    title: "Custom Clearance & Compliance",
     kicker: "Documentation / Regulatory",
     summary:
       "Accurate documentation and regulatory clearance — shipping bills, bills of lading, HS classification and port formalities handled with discipline.",
@@ -164,6 +164,16 @@ export const industries = [
     logistics:
       "High-volume consumer goods that benefit from consolidated shipments, efficient documentation and reliable transit coordination.",
   },
+  {
+    slug: "medical-devices-chemicals",
+    num: "05",
+    title: "Medical Devices & Chemicals",
+    short: "Medical devices, healthcare equipment, laboratory products, specialty chemicals and industrial chemical products.",
+    products: ["Medical Devices", "Healthcare Equipment", "Laboratory Products", "Specialty Chemicals", "Industrial Chemical Products"],
+    image: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?crop=entropy&cs=srgb&fm=jpg&q=85&w=1600",
+    logistics:
+      "Sensitive medical and chemical consignments call for careful handling, correct documentation and well-planned routing to protect product integrity across borders.",
+  },
 ];
 
 export const values = [
@@ -182,7 +192,7 @@ export const about = {
   founderStory:
     "Founded by Sanket Randad, who has mastered international market trade and logistics, Rudra Globe was born out of a passion for simplifying the complexities of global trade for businesses. Starting with a focused network of exporters and importers, we have grown into a dynamic logistics partner trusted across industrial products to agriculture products.",
   overview:
-    "Rudra Globe — Export & Import Services is a leading trade and logistics partner based in India. We specialize in comprehensive freight forwarding, customs clearance, global trade finance, and consultancy. With our deep market expertise and expansive global partner network, we connect businesses with high-potential international markets through smart, reliable, and cost-effective solutions.",
+    "Rudra Globe — Export & Import Services is a leading trade and logistics partner based in India. We specialize in comprehensive freight forwarding, custom clearance, global trade finance, and consultancy. With our deep market expertise and expansive global partner network, we connect businesses with high-potential international markets through smart, reliable, and cost-effective solutions.",
 };
 
 export const whyUs = [

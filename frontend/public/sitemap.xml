@@ -9,6 +9,7 @@
   <url><loc>/industries/industrial-goods</loc><priority>0.7</priority></url>
   <url><loc>/industries/food-beverages</loc><priority>0.7</priority></url>
   <url><loc>/industries/consumer-textiles</loc><priority>0.7</priority></url>
+  <url><loc>/industries/medical-devices-chemicals</loc><priority>0.7</priority></url>
   <url><loc>/privacy-policy</loc><priority>0.3</priority></url>
   <url><loc>/terms</loc><priority>0.3</priority></url>
 </urlset>

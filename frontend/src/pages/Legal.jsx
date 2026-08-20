@@ -19,7 +19,7 @@ export function Privacy() {
       <p><strong className="text-mist">Information we collect.</strong> When you submit a form we collect the details you provide — such as your name, company, email, phone number and message — solely to respond to your enquiry.</p>
       <p><strong className="text-mist">How we use it.</strong> We use your information to respond to enquiries, prepare quotes and communicate about trade and logistics services. We do not sell your personal information.</p>
       <p><strong className="text-mist">Data retention.</strong> Enquiries are stored securely and retained only as long as necessary to serve your request.</p>
-      <p><strong className="text-mist">Contact.</strong> For any privacy request, email rudraglobeltr@gmail.com.</p>
+      <p><strong className="text-mist">Contact.</strong> For any privacy request, email rudraglobesm@gmail.com.</p>
     </Legal>
   );
 }
@@ -31,7 +31,7 @@ export function Terms() {
       <p><strong className="text-mist">Use of the website.</strong> Content on this site is provided for general information about our export, import and logistics services and does not constitute a binding offer.</p>
       <p><strong className="text-mist">Enquiries &amp; quotes.</strong> Submitting a form is a request for information; a formal engagement begins only upon written confirmation from Rudra Globe.</p>
       <p><strong className="text-mist">Intellectual property.</strong> The Rudra Globe name, logo and content are the property of Rudra Globe.</p>
-      <p><strong className="text-mist">Contact.</strong> Questions about these Terms can be sent to rudraglobeltr@gmail.com.</p>
+      <p><strong className="text-mist">Contact.</strong> Questions about these Terms can be sent to rudraglobesm@gmail.com.</p>
     </Legal>
   );
 }

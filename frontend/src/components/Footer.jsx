@@ -16,7 +16,7 @@ export default function Footer() {
               </div>
             </div>
             <p className="mt-6 text-white/60 max-w-sm leading-relaxed text-sm">
-              Freight forwarding, customs clearance and export-import consultancy — helping businesses move
+              Freight forwarding, custom clearance and export-import consultancy — helping businesses move
               confidently across borders.
             </p>
             <div className="mt-6 flex gap-3">
